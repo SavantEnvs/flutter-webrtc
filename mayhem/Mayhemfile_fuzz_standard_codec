@@ -1,0 +1,9 @@
+project: savantenvs/flutter-webrtc
+target: fuzz-standard-codec
+cmds:
+  - cmd: /mayhem/fuzz_standard_codec
+    libfuzzer: true
+    timeout: 5
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-standard-codec/testsuite

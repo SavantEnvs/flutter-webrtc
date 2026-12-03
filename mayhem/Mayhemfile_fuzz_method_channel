@@ -1,0 +1,11 @@
+project: savantenvs/flutter-webrtc
+target: fuzz-method-channel
+cmds:
+  - cmd: /mayhem/fuzz_method_channel
+    libfuzzer: true
+    # 30 s: per-process PulseAudio start + libwebrtc factory init in Init(), slow under Mayhem's tracer (its auto-resolution picked 30 on fuzz-sdp run 5)
+    timeout: 30
+    max_length: 8192
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-method-channel/testsuite
